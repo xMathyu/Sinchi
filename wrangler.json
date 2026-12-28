@@ -1,0 +1,45 @@
+{
+  "name": "sinchi-web",
+  "main": "./worker/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS"
+  },
+  "placement": {
+    "region": "gcp:us-east4"
+  },
+  "vars": {
+    "SINCHI_API_URL": "https://sinchi-api-961173851857.us-east4.run.app/v1",
+    "FIREBASE_AUTH_DOMAIN": "sinchi-a95913.firebaseapp.com"
+  },
+  "keep_vars": true,
+  "observability": {
+    "enabled": true
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "base_dir": "./worker",
+  "rules": [
+    {
+      "type": "CompiledWasm",
+      "globs": [
+        "**/*.wasm"
+      ],
+      "fallthrough": false
+    },
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.bin"
+      ],
+      "fallthrough": false
+    }
+  ]
+}

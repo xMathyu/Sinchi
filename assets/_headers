@@ -1,0 +1,10 @@
+/*
+  Strict-Transport-Security: max-age=63072000
+
+/_next/static/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# La dirección de prueba no sale en los buscadores
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
