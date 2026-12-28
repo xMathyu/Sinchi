@@ -1,4 +1,13 @@
+import { join } from 'node:path';
 import type { NextConfig } from 'next';
+
+/**
+ * La raíz del monorepo: de ahí salen `packages/shared` y `packages/ui`. Va dicha
+ * porque Next la deduce por el archivo de pnpm o npm más cercano, y desde que
+ * existe `apps/web/pnpm-workspace.yaml` se quedaría en esta carpeta. OpenNext fija
+ * la suya por esa variable, y si no coinciden no encuentra lo que Next compiló.
+ */
+const RAIZ = process.env.NEXT_PRIVATE_OUTPUT_TRACE_ROOT ?? join(import.meta.dirname, '..', '..');
 
 /**
  * La landing nacio estatica (`output: 'export'`) y dejo de serlo al entrar el
@@ -16,13 +25,22 @@ import type { NextConfig } from 'next';
  *
  * Lo que NO se pierde: la landing sigue siendo estatica. Sus paginas no leen
  * cookies ni cabeceras, asi que el App Router las prerenderiza en el build y
- * Vercel las sirve desde el CDN igual que antes. Lo que cambia es que ahora,
+ * Cloudflare las sirve ya hechas, sin correr React. Lo que cambia es que ahora,
  * ademas, hay rutas que corren en el servidor — y eso es deliberado, no un
  * descuido: esta escrito en `docs/decisiones.md` §18.
  */
 const nextConfig: NextConfig = {
   images: { unoptimized: true },
   typedRoutes: true,
+  // Vercel la ponía sola: que el navegador no vuelva a entrar por http a un sitio
+  // que guarda la sesión del dueño.
+  headers: async () => [
+    {
+      source: '/:path*',
+      headers: [{ key: 'Strict-Transport-Security', value: 'max-age=63072000' }],
+    },
+  ],
+  turbopack: { root: RAIZ },
   // Next 16 escribe un AGENTS.md y un CLAUDE.md propios en cada arranque. Las
   // convenciones de este repo estan en el CLAUDE.md de la raiz, y un archivo
   // generado que las contradice a mitad de arbol es peor que no tener ninguno.

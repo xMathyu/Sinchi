@@ -2036,3 +2036,27 @@ fuera, y además desmentiría lo que se le dijo a Apple en las notas. La pantall
 `gym-signup` y su código del lado de la app (`registerGym`, `signUpGym`, el
 buscador de direcciones de Places y `useDebounced`) se borraron: el flujo entero
 vive en `apps/web/src/signup` y `apps/web/components/signup`.
+
+## La web se puede publicar en Cloudflare Workers
+
+**Qué.** `apps/web` compila además con OpenNext (`pnpm cf:build`) y se publica
+con `pnpm cf:deploy` como el Worker `sinchi-web`. `pnpm build` sigue igual, así
+que Vercel y la CI no notan nada mientras el dominio no se mueva.
+
+**Lo que hubo que decidir.**
+
+- **Next 16.5.3.** Con la 16.3.3 el build ya fallaba al bajar las fuentes de
+  Google en un entorno limpio.
+- **El build de Cloudflare va con webpack** (`open-next.config.ts`). OpenNext
+  toma `apps/web` como raíz, porque ahí está el lockfile, y Turbopack no sale de
+  su raíz a buscar `@sinchi/shared` y `@sinchi/ui`.
+- **`apps/web/pnpm-workspace.yaml` existe solo por `allowBuilds`**: pnpm 11
+  corta la instalación si `esbuild` y `workerd` no están autorizados.
+- **Se publica con `opennextjs-cloudflare deploy`, nunca con `wrangler deploy`
+  a secas**: el primero sube también las páginas prerenderizadas. Sin ellas
+  `/og.png` se dibuja en el momento y sale con otra letra.
+- **El Worker corre junto a la api** (`placement`, us-east4): el panel le hace
+  varias llamadas por página.
+
+`FIREBASE_API_KEY` y `NEXT_PUBLIC_GOOGLE_CLIENT_ID` se cargan en el panel de
+Cloudflare; los otros dos valores no son secretos y viven en `wrangler.jsonc`.

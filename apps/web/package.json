@@ -8,21 +8,26 @@
     "prebuild": "node scripts/build-packages.mjs",
     "build": "next build",
     "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare deploy",
     "pretypecheck": "node scripts/build-packages.mjs && next typegen",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@sinchi/shared": "link:../../packages/shared",
     "@sinchi/ui": "link:../../packages/ui",
-    "next": "16.3.3",
+    "next": "16.5.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
+    "@opennextjs/cloudflare": "1.21.2",
     "@types/node": "^24.7.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "wrangler": "4.177.0"
   }
 }

@@ -1,0 +1,25 @@
+{
+  // www.sinchi.fit en Cloudflare Workers, con OpenNext. `pnpm cf:build` compila y
+  // `pnpm cf:deploy` publica.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sinchi-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Al lado de la api (Cloud Run, us-east4): cada página del panel le hace varias
+  // llamadas, y es ese viaje el que se nota. Los archivos estáticos salen igual del
+  // centro de datos más cercano a cada visita.
+  "placement": { "region": "gcp:us-east4" },
+  // Estas dos no son secretas y ya están en el repo (`.env.example`). Las que faltan
+  // —FIREBASE_API_KEY y NEXT_PUBLIC_GOOGLE_CLIENT_ID— se cargan en Cloudflare, y
+  // `keep_vars` evita que un despliegue las borre.
+  "vars": {
+    "SINCHI_API_URL": "https://sinchi-api-961173851857.us-east4.run.app/v1",
+    "FIREBASE_AUTH_DOMAIN": "sinchi-a95913.firebaseapp.com"
+  },
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false
+}

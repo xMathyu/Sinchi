@@ -1,0 +1,5 @@
+# pnpm 11 no corre los scripts de instalación que no estén aquí. Los dos son del
+# despliegue a Cloudflare (`wrangler` y OpenNext).
+allowBuilds:
+  esbuild: true
+  workerd: true
