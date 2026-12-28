@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
       source: '/:path*',
       headers: [{ key: 'Strict-Transport-Security', value: 'max-age=63072000' }],
     },
+    // La dirección de prueba no sale en los buscadores: competiría con sinchi.fit.
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: '.*\\.workers\\.dev' }],
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+    },
   ],
   turbopack: { root: RAIZ },
   // Next 16 escribe un AGENTS.md y un CLAUDE.md propios en cada arranque. Las
